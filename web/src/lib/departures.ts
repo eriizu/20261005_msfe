@@ -1,6 +1,11 @@
 import type { StopTimeDto } from "@/api"
 import { parseZoned } from "@/lib/time"
 
+/** Under this, a call is "due". */
+export const DUE_SECONDS = 60
+/** Under this, "due" flashes. */
+export const FLASH_SECONDS = 30
+
 /** How long a bus stays listed after it passed. */
 export const PASSED_VISIBLE_MS = 10 * 60_000
 /**
@@ -24,6 +29,9 @@ export interface Departure {
   /** Stale realtime that is still being relied on: shown with a warning. */
   unreliable: boolean
 }
+
+/** The wait counts down to a live realtime estimate (stale realtime is not live). */
+export const isRealtime = (d: Departure) => d.expected !== null && !d.stale
 
 /** Calls are identified by their scheduled time and destination. */
 export const departureKey = (dto: StopTimeDto) => `${dto.aimed_arrival}|${dto.destination}`

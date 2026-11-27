@@ -6,6 +6,11 @@ available, stops to destination). Refreshes every 5 s while the tab is visible.
 A live indicator pulses green on each update, turns orange while a request
 takes over 3 s, and red after a failed one (requests time out after 10 s).
 
+The home page lists favourite stops, starred from a stop's page and stored in
+the browser (`localStorage`). Each card shows the next two buses: the first
+one's destination, and each wait with whether it is realtime or scheduled.
+Favourites are fetched together every 15 s, under a single live indicator.
+
 Waits are shown in whole minutes, then "due" under a minute (flashing under
 30 s). A bus is shown as "passed" for 10 minutes, starting:
 

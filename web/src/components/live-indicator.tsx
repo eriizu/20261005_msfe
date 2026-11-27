@@ -24,18 +24,23 @@ function health(state: PollingState<unknown>, now: number): Health {
   return "live"
 }
 
+interface LiveIndicatorProps {
+  state: PollingState<unknown>
+  now: number
+}
+
 /**
  * Connection status: green, pulsing on every successful update; orange while a
  * request is slow; red after a failed one, until a request succeeds.
  */
-export function LiveIndicator({ state, now }: { state: PollingState<unknown>; now: number }) {
+export function LiveIndicator({ state, now }: LiveIndicatorProps) {
   const h = health(state, now)
   const updated =
     state.updatedAt === undefined
       ? "Not updated yet"
       : `Updated ${Math.max(0, Math.round((now - state.updatedAt) / 1000))}s ago`
   return (
-    <span className="flex items-center gap-2" title={updated}>
+    <span className="flex items-center gap-2" title={`${label[h]} · ${updated}`}>
       <span className="relative flex size-2">
         {h === "live" && state.updatedAt !== undefined && (
           // Remounted on each update to replay the pulse.

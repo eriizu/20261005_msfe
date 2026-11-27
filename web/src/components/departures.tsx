@@ -11,14 +11,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import type { Departure } from "@/lib/departures"
+import { DUE_SECONDS, FLASH_SECONDS, isRealtime, type Departure } from "@/lib/departures"
 import { formatClock, formatTime, secondsUntil } from "@/lib/time"
 import { cn } from "@/lib/utils"
-
-/** Under this, a call is "due". */
-const DUE_SECONDS = 60
-/** Under this, "due" flashes. */
-const FLASH_SECONDS = 30
 
 /** Time left before the call, in whole minutes; clock time from an hour out. */
 function waitLabel(seconds: number, at: number) {
@@ -35,8 +30,7 @@ function Eta({ departure, now }: { departure: Departure; now: number }) {
       </span>
     )
   }
-  // Stale realtime is no longer live.
-  const realtime = departure.expected !== null && !departure.stale
+  const realtime = isRealtime(departure)
   const seconds = secondsUntil(departure.effective, now)
   const minutes = Math.floor(seconds / 60)
   // Flips every second, in step with `now`.
